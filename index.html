@@ -4,235 +4,317 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>สภานักเรียน</title>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#173f73;--blue:#2c6cb0;--sky:#72cbec;--yellow:#f9b93e;--accent:#c47c00;--bg:#fff;--text:#4a5768;--title:#173f73;--soft:#dcf2fc;--cream:#fdeab3;--grey:#e8eaed;--card:#fff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--accent:#ffc65c;--bg:#0d1626;--text:#c3cede;--title:#a9daf5;--soft:#17304c;--cream:#38301a;--grey:#1a2537;--card:#16243b}}
+:root{
+--font-sans:"Sarabun",system-ui,sans-serif;--font-heading:"Prompt","Sarabun",system-ui,sans-serif;
+--c-navy:#173f73;--c-blue:#2c6cb0;--c-sky:#72cbec;--c-yellow:#f9b93e;
+--bg:#fff;--surface:#f1f6fb;--soft:#dcecf8;--text:#3f4c5e;--title:#173f73;--line:#d6e0ea;--icon:#2c6cb0;
+--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-full:999px;
+--fs-xs:.8125rem;--fs-sm:.9375rem;--fs-base:1rem;--fs-md:1.1875rem;--fs-lg:1.5rem;--fs-xl:clamp(1.75rem,3.4vw,2.25rem);--fs-2xl:clamp(2.25rem,5.5vw,3.25rem);
+--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:2.5rem;--sp-5:4rem;--sp-6:6rem;
+--shadow-sm:0 2px 8px rgba(16,42,84,.14);--shadow-md:0 12px 28px rgba(16,42,84,.2);
+--ease:cubic-bezier(.16,1,.3,1)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f172a;--surface:#16213a;--soft:#1b2c4a;--text:#c6d2e3;--title:#a9daf5;--line:#2a3a58;--icon:#72cbec}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{font:300 1rem/1.75 Prompt,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 var(--fs-base)/1.65 var(--font-sans);background:var(--bg);color:var(--text)}
+h1,h2,h3{font-family:var(--font-heading);font-weight:600;color:var(--title);line-height:1.35;text-wrap:balance}
+p{max-width:65ch;text-wrap:pretty;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1040px,100% - 36px);margin:auto}
-h1,h2,h3{font-weight:600;color:var(--title);line-height:1.45}
-h3{font-size:1.05rem}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-svg{fill:none}
-.ic{width:44px;height:44px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c-yellow);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.top{display:flex;justify-content:space-between;align-items:stretch;gap:10px}
-.brand{align-self:center;font-weight:600;color:var(--title);white-space:nowrap}
-.top form{display:flex;background:var(--soft);padding:12px 14px 12px 40px;clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
-.top input{width:min(230px,32vw);border:0;padding:6px 14px;border-radius:99px 0 0 99px;background:var(--card);color:var(--text);font:inherit}
-.top button{width:44px;border:0;border-radius:0 99px 99px 0;background:var(--sky);color:#173f73;cursor:pointer}
-.top .ic{width:20px;height:20px;vertical-align:middle;stroke-width:2.2}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--grey)}
-nav .wrap{display:flex;overflow-x:auto}
-nav a{flex:1;text-align:center;white-space:nowrap;padding:12px;font-size:.92rem;border-bottom:3px solid transparent;transition:color .3s,border-color .3s}
-nav a+a{border-left:1px solid var(--grey)}
-nav a:hover{color:var(--accent);border-bottom-color:var(--yellow)}
+.top{display:flex;justify-content:space-between;align-items:stretch;gap:var(--sp-1)}
+.brand{align-self:center;font:600 var(--fs-md) var(--font-heading);color:var(--title)}
+.top form{display:flex;align-items:center;gap:var(--sp-1);background:var(--soft);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);clip-path:polygon(1.75rem 0,100% 0,100% 100%,0 100%)}
+.top input{width:min(14rem,36vw);border:0;border-radius:var(--radius-full);padding:.5rem 1rem;background:var(--bg);color:var(--text);font:inherit}
+.top button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--c-sky);color:var(--c-navy);cursor:pointer;transition:transform .4s var(--ease)}
+.top button:active{transform:scale(.9)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:1;text-align:center;white-space:nowrap;padding:.8rem 1rem;font-size:var(--fs-sm);border-bottom:3px solid transparent;transition:color .3s,border-color .5s var(--ease)}
+nav a:hover,nav a[aria-current]{color:var(--title);border-bottom-color:var(--c-yellow)}
 
-.hero{background:linear-gradient(115deg,var(--navy) 58%,var(--blue) 58%);color:#fff;padding:48px 0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.6rem,7vw,4rem)}
-.hero p{margin-bottom:24px}
-.art{width:100%;max-width:430px;height:auto;margin:auto;display:block}
+.hero{background:var(--c-navy);color:#fff;padding:var(--sp-5) 0}
+.hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:var(--sp-4);align-items:center}
+.hero h1{color:#fff;font-size:var(--fs-2xl)}
+.hero p{margin:var(--sp-2) 0 var(--sp-3);font-size:var(--fs-md)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.visual{position:relative;aspect-ratio:1;width:100%;max-width:380px;margin-inline:auto;background:var(--c-blue);border-radius:var(--radius-lg)}
+.chip{position:absolute;display:grid;place-items:center;aspect-ratio:1;border-radius:var(--radius-md);animation:rise 1s var(--ease) both}
+.chip .ic{width:50%;height:50%}
+.c1{left:10%;top:14%;width:52%;background:var(--c-yellow);color:var(--c-navy)}
+.c2{right:10%;top:14%;width:28%;background:var(--c-sky);color:var(--c-navy);animation-delay:.15s}
+.c3{right:10%;bottom:10%;width:40%;background:#fff;color:var(--c-blue);animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
 
-section{padding:64px 0}
-.center{text-align:center}
-.center h2{color:var(--accent);font-size:2rem}
-.center h2::after{content:"";display:block;width:110px;height:2px;margin:4px auto 20px;background:var(--yellow)}
-.center>p{max-width:56ch;margin:0 auto 22px}
+section{padding:var(--sp-6) 0}
+section h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
+section h2::after{content:"";display:block;width:56px;height:4px;margin-top:var(--sp-1);border-radius:var(--radius-sm);background:var(--c-yellow)}
+.surface{background:var(--surface)}
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:var(--sp-4);align-items:start}
+.cols>div>p{margin-bottom:var(--sp-3)}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
 
-.btn{position:relative;overflow:hidden;display:inline-block;list-style:none;border:0;border-radius:99px;padding:12px 30px;font:500 1rem/1.5 Prompt,sans-serif;background:var(--yellow);color:#173f73;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.5rem;list-style:none;border:1.5px solid transparent;border-radius:var(--radius-full);padding:.8rem 1.75rem;font:600 var(--fs-base)/1.4 var(--font-heading);background:var(--c-yellow);color:var(--c-navy);cursor:pointer;box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .3s}
 .btn::-webkit-details-marker{display:none}
-@media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.2);filter:brightness(1.07)}}
-.btn:active{transform:scale(.95);box-shadow:0 2px 6px rgba(0,0,0,.2);transition-duration:.1s}
-.sky{background:var(--sky)}
-.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;animation:r .6s ease-out forwards}
-@keyframes r{to{transform:scale(14);opacity:0}}
-details[open] p{margin-top:18px;animation:in .45s ease}
-@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.btn .ic{width:20px;height:20px;transition:transform .45s var(--ease)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);box-shadow:none}
+@media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}.btn:hover .ic{transform:translateX(4px)}.btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}}
+.btn:active{transform:scale(.96);box-shadow:var(--shadow-sm);transition-duration:.12s}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;animation:rip .65s var(--ease) forwards}
+@keyframes rip{to{transform:scale(16);opacity:0}}
+details p{margin-top:var(--sp-2)}
+details[open] p{animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}}
 
-.icons{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 12px;list-style:none}
-.icons i{display:grid;place-items:center;width:100px;height:100px;margin:0 auto 12px;border-radius:50%;background:var(--card);border:9px solid var(--soft);color:var(--blue);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
-@media (hover:hover){.icons li:hover i{transform:translateY(-6px);border-color:var(--yellow)}}
+.plist{list-style:none;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:var(--sp-2);width:100%;padding:1.1rem .5rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;font:500 var(--fs-md) var(--font-heading);color:var(--title);transition:padding .5s var(--ease),background-color .3s}
+.row>.ic:first-child{color:var(--icon)}
+.row span{flex:1}
+.row .go{opacity:.5;transition:transform .5s var(--ease),opacity .3s}
+@media (hover:hover){.row:hover{background:var(--soft);padding-inline:1.25rem}.row:hover .go{transform:translateX(6px);opacity:1}}
+.row:active{background:var(--soft)}
 
-.cream{background:var(--cream)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:var(--sp-2);list-style:none}
+.tiles li:nth-child(1){grid-area:span 2/span 2}
+.tiles li:nth-child(4){grid-column:span 2}
+.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;height:100%;padding:var(--sp-3);border:0;border-radius:var(--radius-lg);text-align:left;cursor:pointer;font:600 var(--fs-md) var(--font-heading);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.tile .ic{width:32px;height:32px}
+.t1{background:var(--c-yellow);color:var(--c-navy)}.t1 .ic{width:56px;height:56px}
+.t2{background:var(--c-sky);color:var(--c-navy)}
+.t3{background:var(--c-blue);color:#fff}
+.t4{background:var(--c-navy);color:#fff}
+@media (hover:hover){.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}}
+.tile:active{transform:scale(.97)}
 
-.duo>div{display:flex;gap:20px;align-items:center;justify-content:center}
-.duo .ic{width:76px;height:76px;color:var(--accent)}
-.duo h3{margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);list-style:none}
+.steps li{position:relative;padding-top:var(--sp-2);border-top:2px solid var(--line);font:500 var(--fs-md) var(--font-heading);color:var(--title)}
+.steps b{display:block;font-size:var(--fs-xl);color:var(--icon)}
+.steps li::before{content:"";position:absolute;inset:-2px 0 auto;height:2px;background:var(--c-yellow);transform-origin:left;transition:transform 1s var(--ease) calc(var(--i)*.18s)}
+.js .steps:not(.in) li::before{transform:scaleX(0)}
 
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:160px;gap:12px}
-.tiles div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:10px;color:#173f73;background:var(--sky)}
-.tiles h3{color:inherit}
-.tiles div:nth-child(1){grid-area:span 2/span 2;background:#fdeab3}
-.tiles div:nth-child(1) .ic{width:110px;height:110px}
-.tiles div:nth-child(3){background:#f9b93e}
-.tiles div:nth-child(4){grid-column:span 2;background:#d9dde2}
+address{font-style:normal}
+address p{margin-bottom:var(--sp-2)}
+.social{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-3)}
+.social a{padding:.5rem 1rem;border:1.5px solid var(--line);border-radius:var(--radius-full);font-size:var(--fs-sm);transition:transform .4s var(--ease),background-color .3s,border-color .3s,color .3s}
+.social a:hover{transform:translateY(-2px);background:var(--c-yellow);border-color:var(--c-yellow);color:var(--c-navy)}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+label{display:grid;gap:.35rem;font-size:var(--fs-sm);font-weight:600;color:var(--title)}
+.full{grid-column:1/-1}
+input,textarea{width:100%;font:inherit;font-weight:400;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:.7rem 1rem;transition:border-color .3s,background-color .3s}
+input:focus,textarea:focus{border-color:var(--c-blue);background:var(--bg)}
+textarea{min-height:150px;resize:vertical}
+#form .btn{justify-self:start}
+#msg{min-height:1.6em;color:var(--title)}
+#msg.ok{animation:fade .5s var(--ease)}
+footer{background:var(--c-navy);color:#fff;padding:var(--sp-4) 0;font-size:var(--fs-sm)}
+.hit{animation:hit 1.8s var(--ease)}
+@keyframes hit{0%,60%{background:color-mix(in srgb,var(--c-yellow) 45%,transparent)}100%{background:transparent}}
 
-.leaves{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
-.leaves li{padding:22px 10px;border-radius:52px 6px;background:#d9dde2;color:#173f73;font-weight:500}
-.leaves b{display:block;font-size:2rem;font-weight:600}
-.leaves li:nth-child(2){background:var(--sky)}
-.leaves li:nth-child(3){background:#fdd98a}
-.leaves li:nth-child(4){background:#b5e4f6}
+dialog{margin:auto;width:min(26rem,100% - 2.5rem);border:0;border-radius:var(--radius-lg);background:var(--bg);color:var(--text);box-shadow:var(--shadow-md);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .4s var(--ease),transform .4s var(--ease),overlay .4s allow-discrete,display .4s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(16px) scale(.98)}}
+dialog::backdrop{background:rgba(10,24,52,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .4s,overlay .4s allow-discrete,display .4s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+.dbody{position:relative;padding:var(--sp-4) var(--sp-3) var(--sp-3)}
+.dhead{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3);padding-right:var(--sp-3)}
+.dhead .ic{width:36px;height:36px;color:var(--icon)}
+.dhead h2{font-size:var(--fs-lg)}
+.x{position:absolute;top:var(--sp-1);right:var(--sp-1);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;cursor:pointer;transition:background-color .3s,transform .5s var(--ease)}
+.x:hover{background:var(--soft);transform:rotate(90deg)}
 
-.grey{background:var(--grey)}
-#form{display:grid;grid-template:"t f" "b f"/1fr 1fr;gap:14px;text-align:left}
-input,textarea{font:inherit}
-#form input,textarea{width:100%;border:0;border-radius:10px;padding:11px 16px;background:var(--card);color:var(--text)}
-textarea{grid-area:t;resize:vertical;min-height:170px}
-.fields{grid-area:f;display:grid;gap:14px}
-#form .btn{grid-area:b}
-footer{background:var(--navy);color:#fff;padding:40px 0}
-.social{display:flex;justify-content:center;gap:12px;margin:18px 0}
-.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);font-weight:500;transition:.35s}
-.social a:hover{background:var(--yellow);color:#173f73;transform:translateY(-3px)}
-
-@media (max-width:860px){.icons{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){
-  .split{grid-template-columns:1fr}
-  .hero{background:var(--navy);text-align:center}
-  .icons,.tiles,.leaves{grid-template-columns:repeat(2,1fr)}
-  .tiles{grid-auto-rows:130px}
-  #form{grid-template:"t" "f" "b"/1fr}
+@media (max-width:820px){
+section{padding:var(--sp-5) 0}
+.hero .wrap,.cols{grid-template-columns:1fr}
+.visual{max-width:260px}
+.tiles{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+.steps{grid-template-columns:1fr 1fr}
+#form{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<svg style="display:none">
-  <symbol id="book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></symbol>
-  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4 3 4H5"/></symbol>
-  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z"/></symbol>
-  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C4 9 11 4 20 4c0 9-5 16-15 15zm0 0 8-8"/></symbol>
-  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6"/></symbol>
-  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></symbol>
-  <symbol id="find" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></symbol>
-  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 21v-6h3v6m3 0V11h3v10m3 0V7h3v14M3 10l7-6 3 2 7-4"/></symbol>
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 </svg>
 
-<header class="wrap top" id="top">
-  <div class="brand">สภานักเรียน</div>
+<header class="wrap top">
+  <a class="brand" href="#top">สภานักเรียน</a>
   <form id="search" role="search">
     <input name="q" placeholder="ค้นหา" aria-label="ค้นหา">
-    <button aria-label="ค้นหา"><svg class="ic"><use href="#find"/></svg></button>
+    <button aria-label="ค้นหา"><svg class="ic"><use href="#i-search"/></svg></button>
   </form>
 </header>
-<nav><div class="wrap">
+<nav aria-label="เมนูหลัก"><div class="wrap">
   <a href="#top">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#policy">นโยบาย</a><a href="#activities">กิจกรรม</a><a href="#contact">ติดต่อเรา</a>
 </div></nav>
 
 <main>
-<div class="hero"><div class="wrap split">
+<div class="hero" id="top"><div class="wrap">
   <div>
     <h1>สภานักเรียน</h1>
-    <p>ทุกเสียงมีความหมาย โรงเรียนเป็นของเราทุกคน</p>
-    <a class="btn" href="#contact">ร่วมเสนอความคิดเห็น</a>
+    <p>ช่องทางส่งความคิดเห็น ติดตามนโยบาย และดูกิจกรรมของนักเรียนทุกคน</p>
+    <div class="acts">
+      <a class="btn" href="#contact">ร่วมเสนอความคิดเห็น<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#policy">ดูนโยบาย</a>
+    </div>
   </div>
-  <svg class="art" viewBox="0 0 400 290" aria-hidden="true">
-    <circle cx="65" cy="80" r="28" fill="#f9b93e"/><circle cx="65" cy="80" r="17" stroke="#fff" stroke-width="4"/>
-    <g transform="rotate(-10 180 90)"><rect x="135" y="30" width="90" height="120" rx="8" fill="#fff"/><path d="M157 80l16 16 30-34" stroke="#f9b93e" stroke-width="11"/></g>
-    <rect x="90" y="155" width="180" height="120" rx="12" fill="#72cbec"/><rect x="75" y="138" width="210" height="30" rx="9" fill="#b5e4f6"/><rect x="138" y="148" width="84" height="9" rx="4" fill="#173f73"/>
-    <path d="M285 35h75q16 0 16 16v35q0 16-16 16h-40l-28 22 6-22h-13q-16 0-16-16V51q0-16 16-16z" fill="#f9b93e"/><path d="M297 68h.1M322 68h.1M347 68h.1" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-    <rect x="290" y="224" width="80" height="16" rx="4" fill="#f9b93e"/><rect x="284" y="242" width="96" height="16" rx="4" fill="#fff"/><rect x="292" y="260" width="84" height="15" rx="4" fill="#72cbec"/>
-  </svg>
+  <div class="visual" aria-hidden="true">
+    <span class="chip c1"><svg class="ic"><use href="#i-mega"/></svg></span>
+    <span class="chip c2"><svg class="ic"><use href="#i-book"/></svg></span>
+    <span class="chip c3"><svg class="ic"><use href="#i-users"/></svg></span>
+  </div>
 </div></div>
 
-<section id="about" class="wrap center">
+<section id="about"><div class="wrap cols">
   <h2>เกี่ยวกับเรา</h2>
-  <p>สภานักเรียนคือตัวแทนของนักเรียนทุกคน ทำหน้าที่รับฟังความคิดเห็น จัดกิจกรรม และร่วมพัฒนาโรงเรียนให้น่าอยู่ยิ่งขึ้น</p>
-  <details><summary class="btn">อ่านเพิ่มเติม</summary><p>ใส่ประวัติ โครงสร้าง และรายชื่อคณะกรรมการสภานักเรียนที่นี่</p></details>
-</section>
-
-<section id="policy" class="wrap center">
-  <h2>นโยบาย</h2>
-  <ul class="icons">
-    <li><i><svg class="ic"><use href="#book"/></svg></i><h3>ด้านวิชาการ</h3></li>
-    <li><i><svg class="ic"><use href="#flag"/></svg></i><h3>ด้านกิจกรรมนักเรียน</h3></li>
-    <li><i><svg class="ic"><use href="#heart"/></svg></i><h3>ด้านสวัสดิการนักเรียน</h3></li>
-    <li><i><svg class="ic"><use href="#leaf"/></svg></i><h3>ด้านสิ่งแวดล้อมและความสะอาด</h3></li>
-    <li><i><svg class="ic"><use href="#shield"/></svg></i><h3>ด้านระเบียบวินัยและความปลอดภัย</h3></li>
-    <li><i><svg class="ic"><use href="#chat"/></svg></i><h3>ด้านการรับฟังความคิดเห็น</h3></li>
-  </ul>
-</section>
-
-<section class="cream"><div class="wrap split">
-  <div>
-    <h2>เสียงของคุณสำคัญ</h2>
-    <p>มีไอเดียหรือปัญหาอะไร บอกสภานักเรียนได้</p>
-    <a class="btn" href="#contact">ส่งความคิดเห็น</a>
+  <div class="rv">
+    <p>สภานักเรียนเป็นตัวแทนของนักเรียนทุกคน รับเรื่องจากเพื่อนๆ จัดกิจกรรม และเสนอแนวทางแก้ปัญหาต่อโรงเรียน</p>
+    <details><summary class="btn">อ่านเพิ่มเติม<svg class="ic"><use href="#i-arrow"/></svg></summary><p>ใส่ประวัติ โครงสร้าง และรายชื่อคณะกรรมการสภานักเรียนที่นี่</p></details>
   </div>
-  <svg class="art" viewBox="0 0 400 260" aria-hidden="true">
-    <rect x="30" y="30" width="270" height="175" rx="12" fill="#173f73"/><rect x="42" y="42" width="246" height="151" fill="#fff"/>
-    <path d="M70 175v-45h30v45zm50 0V95h30v80zm50 0v-60h30v60zm50 0V70h30v105z" fill="#72cbec"/><path d="M70 100l60-35 50 20 75-35" stroke="#f9b93e" stroke-width="7"/>
-    <path d="M10 205h310l-14 18H24z" fill="#2c6cb0"/>
-    <rect x="285" y="95" width="90" height="150" rx="14" fill="#2c6cb0"/><rect x="293" y="108" width="74" height="118" fill="#dcf2fc"/><path d="M308 210v-35h12v35zm20 0v-65h12v65zm20 0v-50h12v50z" fill="#f9b93e"/>
-  </svg>
 </div></section>
 
-<section class="wrap split duo">
-  <div><svg class="ic"><use href="#find"/></svg><div><h3>กิจกรรมของเรา</h3><a class="btn sky" href="#activities">ดูกิจกรรม</a></div></div>
-  <div><svg class="ic"><use href="#chart"/></svg><div><h3>ขั้นตอนการทำงาน</h3><a class="btn sky" href="#steps">ดูขั้นตอน</a></div></div>
-</section>
+<section id="policy" class="surface"><div class="wrap cols">
+  <h2>นโยบาย</h2>
+  <ul class="plist">
+    <li class="rv" style="--i:0"><button class="row"><svg class="ic"><use href="#i-book"/></svg><span>ด้านวิชาการ</span><svg class="ic go"><use href="#i-arrow"/></svg></button></li>
+    <li class="rv" style="--i:1"><button class="row"><svg class="ic"><use href="#i-flag"/></svg><span>ด้านกิจกรรมนักเรียน</span><svg class="ic go"><use href="#i-arrow"/></svg></button></li>
+    <li class="rv" style="--i:2"><button class="row"><svg class="ic"><use href="#i-heart"/></svg><span>ด้านสวัสดิการนักเรียน</span><svg class="ic go"><use href="#i-arrow"/></svg></button></li>
+    <li class="rv" style="--i:3"><button class="row"><svg class="ic"><use href="#i-leaf"/></svg><span>ด้านสิ่งแวดล้อมและความสะอาด</span><svg class="ic go"><use href="#i-arrow"/></svg></button></li>
+    <li class="rv" style="--i:4"><button class="row"><svg class="ic"><use href="#i-shield"/></svg><span>ด้านระเบียบวินัยและความปลอดภัย</span><svg class="ic go"><use href="#i-arrow"/></svg></button></li>
+    <li class="rv" style="--i:5"><button class="row"><svg class="ic"><use href="#i-chat"/></svg><span>ด้านการรับฟังความคิดเห็น</span><svg class="ic go"><use href="#i-arrow"/></svg></button></li>
+  </ul>
+</div></section>
 
-<section id="activities" class="wrap center">
+<section id="activities"><div class="wrap">
   <h2>กิจกรรม</h2>
-  <div class="tiles">
-    <div><svg class="ic"><use href="#flag"/></svg><h3>กีฬาสี</h3></div>
-    <div><svg class="ic"><use href="#heart"/></svg><h3>จิตอาสา</h3></div>
-    <div><svg class="ic"><use href="#book"/></svg><h3>วิชาการ</h3></div>
-    <div><svg class="ic"><use href="#leaf"/></svg><h3>โรงเรียนสะอาด</h3></div>
-  </div>
-</section>
+  <ul class="tiles">
+    <li class="rv" style="--i:0"><button class="tile t1"><svg class="ic"><use href="#i-flag"/></svg><span>กีฬาสี</span></button></li>
+    <li class="rv" style="--i:1"><button class="tile t2"><svg class="ic"><use href="#i-heart"/></svg><span>จิตอาสา</span></button></li>
+    <li class="rv" style="--i:2"><button class="tile t3"><svg class="ic"><use href="#i-book"/></svg><span>วิชาการ</span></button></li>
+    <li class="rv" style="--i:3"><button class="tile t4"><svg class="ic"><use href="#i-leaf"/></svg><span>โรงเรียนสะอาด</span></button></li>
+  </ul>
+</div></section>
 
-<section id="steps" class="wrap center">
+<section id="steps" class="surface"><div class="wrap">
   <h2>ขั้นตอนการทำงาน</h2>
-  <ol class="leaves"><li><b>1</b>รับฟัง</li><li><b>2</b>วางแผน</li><li><b>3</b>ลงมือทำ</li><li><b>4</b>รายงานผล</li></ol>
-</section>
+  <ol class="steps rv">
+    <li style="--i:0"><b>1</b>รับฟัง</li>
+    <li style="--i:1"><b>2</b>วางแผน</li>
+    <li style="--i:2"><b>3</b>ลงมือทำ</li>
+    <li style="--i:3"><b>4</b>รายงานผล</li>
+  </ol>
+</div></section>
 
-<section id="contact" class="grey"><div class="wrap center">
-  <h2>ติดต่อเรา</h2>
-  <form id="form">
-    <textarea name="message" placeholder="ข้อความ" aria-label="ข้อความ" required></textarea>
-    <div class="fields">
-      <input type="email" name="email" placeholder="อีเมล" aria-label="อีเมล" required>
-      <input name="first" placeholder="ชื่อ" aria-label="ชื่อ">
-      <input name="last" placeholder="นามสกุล" aria-label="นามสกุล">
-      <input type="tel" name="phone" placeholder="เบอร์โทร" aria-label="เบอร์โทร">
+<section id="contact"><div class="wrap cols">
+  <div class="rv">
+    <h2>ติดต่อเรา</h2>
+    <address>
+      <p>ห้องสภานักเรียน อาคาร [ชื่ออาคาร]<br>โรงเรียน [ชื่อโรงเรียน]</p>
+      <p>โทร [เบอร์โทรศัพท์]<br>อีเมล [อีเมลสภานักเรียน]</p>
+    </address>
+    <div class="social">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
     </div>
-    <button class="btn sky">ส่งข้อความ</button>
+  </div>
+  <form id="form" class="rv">
+    <label>ชื่อ<input name="first" autocomplete="given-name"></label>
+    <label>นามสกุล<input name="last" autocomplete="family-name"></label>
+    <label>อีเมล *<input type="email" name="email" autocomplete="email" required></label>
+    <label>เบอร์โทร<input type="tel" name="phone" autocomplete="tel"></label>
+    <label class="full">หัวข้อ<input name="subject" id="subject"></label>
+    <label class="full">ข้อความ *<textarea name="message" required></textarea></label>
+    <button class="btn" type="submit">ส่งข้อความ<svg class="ic"><use href="#i-arrow"/></svg></button>
+    <p id="msg" class="full" role="status"></p>
   </form>
-  <p id="msg" role="status"></p>
 </div></section>
 </main>
 
-<footer><div class="wrap center">
-  <p>ห้องสภานักเรียน อาคาร [ชื่ออาคาร] โรงเรียน [ชื่อโรงเรียน]<br>โทร [เบอร์โทรศัพท์]<br>อีเมล [อีเมลสภานักเรียน]</p>
-  <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="X">X</a></div>
-  <p>© 2569 สภานักเรียนโรงเรียน [ชื่อโรงเรียน]</p>
-</div></footer>
+<footer><div class="wrap"><p>© 2569 สภานักเรียนโรงเรียน [ชื่อโรงเรียน]</p></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dbody">
+  <form method="dialog"><button class="x" aria-label="ปิด"><svg class="ic"><use href="#i-x"/></svg></button></form>
+  <div class="dhead"><svg class="ic"><use id="dicon" href="#i-book"/></svg><h2 id="dt"></h2></div>
+  <button class="btn" id="dcta"><span></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+</div></dialog>
 
 <script>
-document.querySelectorAll('.btn').forEach(function(b){
+(function(){
+var TO_EMAIL='';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}});},{threshold:.15});
+  $$('.rv').forEach(function(el){rv.observe(el);});
+  var links=$$('nav a');
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  $$('main>[id]').forEach(function(s){spy.observe(s);});
+}
+
+$$('.btn').forEach(function(b){
   b.addEventListener('pointerdown',function(e){
     var r=b.getBoundingClientRect(),s=document.createElement('span');
-    s.className='ripple';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';
-    b.appendChild(s);setTimeout(function(){s.remove();},600);
+    s.className='ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+    b.appendChild(s);setTimeout(function(){s.remove();},650);
   });
 });
-document.getElementById('search').addEventListener('submit',function(e){
+
+var dlg=$('#dlg'),pick='';
+$$('.row,.tile').forEach(function(b){
+  b.addEventListener('click',function(){
+    var tile=b.classList.contains('tile'),title=b.querySelector('span').textContent;
+    $('#dt').textContent=title;
+    $('#dicon').setAttribute('href',b.querySelector('use').getAttribute('href'));
+    $('#dcta span').textContent=tile?'สนใจเข้าร่วม':'ส่งความคิดเห็นเรื่องนี้';
+    pick=(tile?'กิจกรรม: ':'นโยบาย: ')+title;
+    dlg.showModal();
+  });
+});
+$('#dcta').addEventListener('click',function(){
+  $('#subject').value=pick;dlg.close();
+  $('#contact').scrollIntoView({behavior:'smooth'});
+});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+
+$('#search').addEventListener('submit',function(e){
   e.preventDefault();
-  var input=this.elements.q,q=input.value.trim().toLowerCase();
+  var f=this.elements.q,q=f.value.trim().toLowerCase();
   if(!q)return;
-  var hit=Array.from(document.querySelectorAll('main h2,main h3,main p,main li')).find(function(el){return el.textContent.toLowerCase().includes(q);});
-  if(hit){hit.scrollIntoView({block:'center'});}else{input.value='';input.placeholder='ไม่พบคำนี้';}
+  var hit=$$('main h1,main h2,main p,main .row span,main .tile span').filter(function(el){return el.textContent.toLowerCase().indexOf(q)>-1;})[0];
+  if(hit){hit.scrollIntoView({block:'center'});hit.classList.add('hit');setTimeout(function(){hit.classList.remove('hit');},1800);}
+  else{f.value='';f.placeholder='ไม่พบคำนี้';}
 });
-document.getElementById('form').addEventListener('submit',function(e){
+
+$('#form').addEventListener('submit',function(e){
   e.preventDefault();
-  document.getElementById('msg').textContent='ฟอร์มตัวอย่าง ข้อความยังไม่ได้ถูกส่ง';
+  var d=new FormData(this),
+  body='ชื่อ: '+d.get('first')+' '+d.get('last')+'\nอีเมล: '+d.get('email')+'\nโทร: '+d.get('phone')+'\n\n'+d.get('message');
+  window.location.href='mailto:'+TO_EMAIL+'?subject='+encodeURIComponent(d.get('subject')||'ข้อความถึงสภานักเรียน')+'&body='+encodeURIComponent(body);
+  var m=$('#msg');m.textContent='เปิดแอปอีเมลพร้อมข้อความของคุณแล้ว กดส่งในแอปอีเมลเพื่อยืนยัน';
+  m.classList.remove('ok');void m.offsetWidth;m.classList.add('ok');
 });
+})();
 </script>
 </body>
 </html>
